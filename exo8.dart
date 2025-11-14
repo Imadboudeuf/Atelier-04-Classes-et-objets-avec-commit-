@@ -1,8 +1,6 @@
 class Livre {
-  // Propriété statique pour compter le nombre de livres créés
   static int totalLivres = 0;
 
-  // Attributs
   String titre;
   String auteur;
   int _pages = 200;
@@ -22,14 +20,29 @@ class Livre {
   }
 }
 
-void main() {
-  var livre1 = Livre("ألف ليلة وليلة", "غير معروف");
-  var livre2 = Livre("رجال في الشمس", "غسان كنفاني");
-  var livre3 = Livre("الخبز الحافي", "محمد شكري");
+class Roman extends Livre {
+  String genre;
 
-  livre1.afficherInfos();
-  livre2.afficherInfos();
-  livre3.afficherInfos();
+  Roman(String titre, String auteur, this.genre) : super(titre, auteur);
+
+  void afficherGenre() {
+    print("Genre : $genre");
+  }
+}
+
+void main() {
+  var r1 = Roman("رجال في الشمس", "غسان كنفاني", "رواية سياسية");
+  var r2 = Roman("اللص والكلاب", "نجيب محفوظ", "دراما واقعية");
+  var r3 = Roman("الخبز الحافي", "محمد شكري", "سيرة ذاتية");
+
+  r1.afficherInfos();
+  r1.afficherGenre();
+
+  r2.afficherInfos();
+  r2.afficherGenre();
+
+  r3.afficherInfos();
+  r3.afficherGenre();
 
   Livre.afficherTotal();
 }
