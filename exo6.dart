@@ -26,3 +26,15 @@ class BaseDeDonnees implements Connectable {
     print("BaseDeDonnees : Connexion fermée.");
   }
 }
+
+void main() {
+  var api = ServeurAPI();
+  var db = BaseDeDonnees();
+
+  List<Connectable> services = [api, db];
+
+  for (var s in services) {
+    s.connecter("Hocine");
+    s.deconnecter();
+  }
+}
