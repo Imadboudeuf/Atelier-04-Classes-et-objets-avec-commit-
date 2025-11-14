@@ -29,3 +29,16 @@ class Film extends Media {
     print("Ceci est un Film : $titre (${dureeMinutes} min).");
   }
 }
+
+void main() {
+  List<Media> catalogue = [];
+
+  catalogue.add(Livre("L'Étranger", "Albert Camus"));
+  catalogue.add(Livre("1984", "George Orwell"));
+  catalogue.add(Film("Inception", 148));
+  catalogue.add(Film("Avatar", 162));
+
+  for (var m in catalogue) {
+    m.afficherType();
+  }
+}
